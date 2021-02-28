@@ -1,14 +1,16 @@
-Synopsis: <br>
-`; comment` <br>
-`[Section]` <br>
-`KeyName=string value` <br>
-`# another comment` <br>
-`[Section/Subsection]` <br>
-`IntKeyName=123` <br>
-`HexIntKeyName=0xabc` <br>
-`HexBytesKeyName=1a2b3c4d` <br>
-`SpacedHexBytesKeyName=1a 2b 3c 4d` <br>
-`"Escaped\EKey\tName"="Escaped\EString\tValue"` <br>
+Synopsis:
+```
+; comment
+[Section]
+KeyName=string value
+# another comment
+[Section/Subsection]
+IntKeyName=123
+HexIntKeyName=0xabc
+HexBytesKeyName=1a2b3c4d
+SpacedHexBytesKeyName=1a 2b 3c 4d
+"Escaped\EKey\tName"="Escaped\EString\tValue"
+```
 
 When content is parsed all spaces at beginnings and end of lines trimmed
 
@@ -27,11 +29,11 @@ Escaping implemented by appliing following string transformations:
    '\t' -> "\\t"<br>
    '\x00' -> "\\0"<br>
    '\\' -> "\\\\"<br>
-   '=' -> "\\E"}<br>
+   '=' -> "\\E"<br>
 * When parsing file un-escaping performed only if raw string representation starts and ends by double quotes. Other strings taken as is. In case of meeting unrecognized escape sequence in quote-enclosed raw string parser treats such sequence also as is, but complains about it into stderr.
 
 
-Data representation and set-data parser API:
+Data representation and (incomplete) set-data parser API:
 * SetString(section, name, value) - assigns string value to specified key name inside of specified section. This string will appear in file as is, unless its storing will require escaped-encoding as described above.
 * SetInt(section, name, value) - assigns signed integer value to specified key name inside of specified section. This value will be formated in file as signed decimal integer like 123 (and thus will never need escaping)
 * SetUInt(section, name, value) - assigns unsigned integer value to specified key name inside of specified section. This value will be formated in file as hexadecimal integer prefixed by 0x, like 0x123abc (and thus will never need escaping)
