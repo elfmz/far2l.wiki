@@ -1,8 +1,8 @@
-Synopsis:
+`Synopsis:`
 `; comment`
-`# another comment`
 `[Section]`
 `KeyName=string value`
+`# another comment`
 `[Section/Subsection]`
 `IntKeyName=123`
 `HexIntKeyName=0xabc`
