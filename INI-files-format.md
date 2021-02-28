@@ -42,6 +42,7 @@ Data representation and set-data parser API:
 * RemoveSection(section) removes section with specified name
 * RemoveSectionsAt(section) removes all sections which names prefixed by given section name and slash, so all with names that match to pattern "section/*"
 * RenameSection(src_section, dst_section, recursed) renames section with name src_section to section with name dst_section. If recursed set to true - then also renames all sections that matches "src_section/*" to "dst_section/*"
+
 Get-data parser API:
 * GetString(section, name, def) - returns string value of specified key name inside of specified section. If no such section or key found returns def argument.
 * GetInt(section, name, def) - returns integer value of specified key name inside of specified section. If no such section or key found returns def argument. Automatically detects decimal or hexadecimal encoding by 0x prefix.
