@@ -17,7 +17,7 @@ Lines that starts by # or ; just ignored, thus can be used as comments
 Escaping applied only in case where it is required:
 * For section names: escaping required in case actual section name starts and ends by double quotes (") or contains characters with {'\n' (line feed), '\r' (carriage return), '\x00' (NUL char)}
 * For key names: escaping required in case actual key name starts and ends by quote (") or starts by any of following characters: {';', '#', '[', ' ', '\t'} or ends by any of characters: {' ', '\t'} or contains any of {'=', '\n', '\r', \x00'}
-* For value names: escaping required in case actual value starts and ends by quote (") or starts by any of following characters: {';', '#', '[', ' ', '\t'} or ends by any of characters: {' ', '\t'} or contains any of {'=', '\n', '\r', \x00'} 
+* For values data: escaping required in case actual value starts and ends by quote (") or starts by any of following characters: {' ', '\t'} or ends by any of characters: {' ', '\t'} or contains any of {'\n', '\r', \x00'} 
 
 Escaping implemented by appliing following string transformations:
 * Adding double quote at beginning and ending of string.
