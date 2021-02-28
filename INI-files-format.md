@@ -31,7 +31,7 @@ Escaping implemented by appliing following string transformations:
 * When parsing file un-escaping performed only if raw string representation starts and ends by double quotes. Other strings taken as is. In case of meeting unrecognized escape sequence in quote-enclosed raw string parser treats such sequence also as is, but complains about it into stderr.
 
 
-Parser API and data representation:
+Data representation and set-data parser API:
 * SetString(section, name, value) - assigns string value to specified key name inside of specified section. This string will appear in file as is, unless its storing will require escaped-encoding as described above.
 * SetInt(section, name, value) - assigns integer value to specified key name inside of specified section. This value will be formated in file as signed decimal integer (and thus will never need escaping)
 * SetInt(section, name, value) - assigns signed integer value to specified key name inside of specified section. This value will be formated in file as signed decimal integer like 123 (and thus will never need escaping)
@@ -42,3 +42,11 @@ Parser API and data representation:
 * RemoveSection(section) removes section with specified name
 * RemoveSectionsAt(section) removes all sections which names prefixed by given section name and slash, so all with names that match to pattern "section/*"
 * RenameSection(src_section, dst_section, recursed) renames section with name src_section to section with name dst_section. If recursed set to true - then also renames all sections that matches "src_section/*" to "dst_section/*"
+Get-data parser API:
+* GetString(section, name, def) - returns string value of specified key name inside of specified section. If no such section or key found returns def argument.
+* GetInt(section, name, def) - returns integer value of specified key name inside of specified section. If no such section or key found returns def argument. Automatically detects decimal or hexadecimal encoding by 0x prefix.
+* GetUInt(section, name, def) - returns unsigned integer value of specified key name inside of specified section. If no such section or key found returns def argument. Automatically detects decimal or hexadecimal encoding by 0x prefix.
+* GetULL(section, name, def) - returns unsigned long long integer value of specified key name inside of specified section. If no such section or key found returns def argument. Automatically detects decimal or hexadecimal encoding by 0x prefix.
+* GetBytes(out, len, section, name) - decodes hexdump values of specified key name inside of specified section. Returns count of decoded bytes. If no such section or key found - copies <len> amount of data from def argument. When decodes spaced hexdump - spaces do not affect result.
+* EnumSections - enumerates all sections loaded from file
+* EnumSectionsAt(parent_section, recursed) - enumerates only sections that have names matched to parent_section/*. If recursed is false - then only one-level depth subsections are returned (so parent_section/*/* will not be reported)
