@@ -33,7 +33,6 @@ Escaping implemented by appliing following string transformations:
 
 Data representation and set-data parser API:
 * SetString(section, name, value) - assigns string value to specified key name inside of specified section. This string will appear in file as is, unless its storing will require escaped-encoding as described above.
-* SetInt(section, name, value) - assigns integer value to specified key name inside of specified section. This value will be formated in file as signed decimal integer (and thus will never need escaping)
 * SetInt(section, name, value) - assigns signed integer value to specified key name inside of specified section. This value will be formated in file as signed decimal integer like 123 (and thus will never need escaping)
 * SetUInt(section, name, value) - assigns unsigned integer value to specified key name inside of specified section. This value will be formated in file as hexadecimal integer prefixed by 0x, like 0x123abc (and thus will never need escaping)
 * SetULL(section, name, value) - assigns unsigned long long integer value to specified key name inside of specified section. This value will be formated in file as hexadecimal integer prefixed by 0x, like 0x123abc (and thus will never need escaping)
