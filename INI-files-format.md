@@ -21,5 +21,11 @@ Escaping applied only in case where it is required:
 
 Escaping implemented by appliing following string transformations:
 * Adding double quote at beginning and ending of string.
-* Following character codes are replaced by following sequenced: {'\r' -> "\\r"} {'\n' -> "\\n"} {'\t' -> "\\t"}  <br>{'\x00' -> "\\0"} {'\\' -> "\\\\"} {'=' -> "\\E"}
-* When parsing file un-escaping performed only if raw string representation starts and ends by double quotes. Other strings taken as is. In case of meeting unrecognized escape sequence parses inserts it also as is, but complains about it into stderr.
+* Following character codes are replaced by following sequenced (in C-notation):<br>
+   '\r' -> "\\r"<br>
+   '\n' -> "\\n"<br>
+   '\t' -> "\\t"<br>
+   '\x00' -> "\\0"<br>
+   '\\' -> "\\\\"<br>
+   '=' -> "\\E"}<br>
+* When parsing file un-escaping performed only if raw string representation starts and ends by double quotes. Other strings taken as is. In case of meeting unrecognized escape sequence in quote-enclosed raw string parser treats such sequence also as is, but complains about it into stderr.
