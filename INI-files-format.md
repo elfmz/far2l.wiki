@@ -1,14 +1,14 @@
-`Synopsis:`
-`; comment`
-`[Section]`
-`KeyName=string value`
-`# another comment`
-`[Section/Subsection]`
-`IntKeyName=123`
-`HexIntKeyName=0xabc`
-`HexBytesKeyName=1a2b3c4d`
-`SpacedHexBytesKeyName=1a 2b 3c 4d`
-`"Escaped\EKey\tName"="Escaped\EString\tValue"`
+`Synopsis:` <br>
+`; comment` <br>
+`[Section]` <br>
+`KeyName=string value` <br>
+`# another comment` <br>
+`[Section/Subsection]` <br>
+`IntKeyName=123` <br>
+`HexIntKeyName=0xabc` <br>
+`HexBytesKeyName=1a2b3c4d` <br>
+`SpacedHexBytesKeyName=1a 2b 3c 4d` <br>
+`"Escaped\EKey\tName"="Escaped\EString\tValue"` <br>
 
 * When content is parsed all spaces at beginnings and end of lines trimmed
 * Lines that starts by # or ; just ignored, thus can be used as comments
