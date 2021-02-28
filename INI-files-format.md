@@ -29,3 +29,16 @@ Escaping implemented by appliing following string transformations:
    '\\' -> "\\\\"<br>
    '=' -> "\\E"}<br>
 * When parsing file un-escaping performed only if raw string representation starts and ends by double quotes. Other strings taken as is. In case of meeting unrecognized escape sequence in quote-enclosed raw string parser treats such sequence also as is, but complains about it into stderr.
+
+
+Parser API and data representation:
+* SetString(section, name, value) - assigns string value to specified key name inside of specified section. This string will appear in file as is, unless its storing will require escaped-encoding as described above.
+* SetInt(section, name, value) - assigns integer value to specified key name inside of specified section. This value will be formated in file as signed decimal integer (and thus will never need escaping)
+* SetInt(section, name, value) - assigns signed integer value to specified key name inside of specified section. This value will be formated in file as signed decimal integer like 123 (and thus will never need escaping)
+* SetUInt(section, name, value) - assigns unsigned integer value to specified key name inside of specified section. This value will be formated in file as hexadecimal integer prefixed by 0x, like 0x123abc (and thus will never need escaping)
+* SetULL(section, name, value) - assigns unsigned long long integer value to specified key name inside of specified section. This value will be formated in file as hexadecimal integer prefixed by 0x, like 0x123abc (and thus will never need escaping)
+* SetBytes(section, name, buf, len, space_interval) - assigns hexadecimal dump of specified buffer to specified key name inside of specified section. If space_interval is not zero then it specified length of bytes groups separated by space. So if space_interval = 0 then result in file will look as 1a2b3c4d5e6f, if space_interval = 1 then it will look as 1a 2b 3c 4d 5e 6f, if space_interval = 2 then it will look as 1a2b 3c4d 5e6f.
+* RemoveKey(section, name) removes key with specified name from specified section
+* RemoveSection(section) removes section with specified name
+* RemoveSectionsAt(section) removes all sections which names prefixed by given section name and slash, so all with names that match to pattern "section/*"
+* RenameSection(src_section, dst_section, recursed) renames section with name src_section to section with name dst_section. If recursed set to true - then also renames all sections that matches "src_section/*" to "dst_section/*"
